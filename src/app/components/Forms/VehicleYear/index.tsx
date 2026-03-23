@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { redirect } from '@utils/forms/redirect';
-import globalFormStyles from '../forms.module.css';
+import { radioLabelClass } from '@utils/forms/radioLabelClass';
 import styles from './VehicleYear.module.css';
 
 export function VehicleYearForm({ redirectUrl }: { redirectUrl: string }){
@@ -12,13 +12,6 @@ export function VehicleYearForm({ redirectUrl }: { redirectUrl: string }){
     setSelected(ev.target.value);
     redirect(ev, redirectUrl, { year: ev.target.value });
   };
-
-  const labelClass = (value: string) =>
-    `cursor-pointer rounded-md border px-6 py-2 text-sm font-medium transition-colors ${
-      selected === value
-        ? 'text-white border-[var(--mainColor)] bg-[var(--mainColor)]'
-        : 'text-gray-700 border-gray-300 hover:bg-gray-50'
-    }`;
 
   return (
     <form className="space-y-4">
@@ -33,7 +26,7 @@ export function VehicleYearForm({ redirectUrl }: { redirectUrl: string }){
             return (
               <div key={year}>
                 <input onChange={handleChange} id={`year-${year}`} type="radio" name="vehicleYear" value={year} className="peer hidden" />
-                <label htmlFor={`year-${year}`} className={`${globalFormStyles.label} ${labelClass(year.toString())}`}>{year}</label>
+                <label htmlFor={`year-${year}`} className={radioLabelClass(selected, year.toString())}>{year}</label>
               </div>
             );
           })}

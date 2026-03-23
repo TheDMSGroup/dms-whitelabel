@@ -3,7 +3,7 @@
 
 import { useState } from 'react';
 import { redirect } from '@utils/forms/redirect';
-import globalFormStyles from '../forms.module.css';
+import { radioLabelClass } from '@utils/forms/radioLabelClass';
 import styles from './Gender.module.css';
 
 export function GenderForm({ redirectUrl }: { redirectUrl: string }){
@@ -13,13 +13,6 @@ export function GenderForm({ redirectUrl }: { redirectUrl: string }){
     setSelected(ev.target.value);
     redirect(ev, redirectUrl, { gender: ev.target.value });
   };
-
-  const labelClass = (value: string) =>
-    `cursor-pointer rounded-md border px-6 py-2 text-sm font-medium transition-colors ${
-      selected === value
-        ? 'text-white border-[var(--mainColor)] bg-[var(--mainColor)]'
-        : 'text-gray-700 border-gray-300 hover:bg-gray-50'
-    }`;
 
   return (
     <form className="space-y-4">
@@ -31,11 +24,11 @@ export function GenderForm({ redirectUrl }: { redirectUrl: string }){
         <fieldset className={`${styles.fieldset} mt-1 flex gap-3`}>
           <div>
             <input onChange={handleChange} id="male" type="radio" name="gender" value="male" className="peer hidden" />
-            <label htmlFor="male" className={`${globalFormStyles.label} ${labelClass('male')}`}>Male</label>
+            <label htmlFor="male" className={radioLabelClass(selected, 'male')}>Male</label>
           </div>
           <div>
             <input onChange={handleChange} id="female" type="radio" name="gender" value="female" className="peer hidden" />
-            <label htmlFor="female" className={`${globalFormStyles.label} ${labelClass('female')}`}>Female</label>
+            <label htmlFor="female" className={radioLabelClass(selected, 'female')}>Female</label>
           </div>
         </fieldset>
       </div>

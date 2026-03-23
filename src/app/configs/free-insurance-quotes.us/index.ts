@@ -59,7 +59,7 @@ export const subdomainConfigs: Record<string, DeepPartial<DefaultConfig>> = {
   apply: {
     site: {
       title: 'Free Insurance Quotes — Apply Now',
-      form: 'gender',
+      form: 'zipcode',
       redirectUrl: 'https://apply.free-insurance-quotes.us',
     },
     theme: {
