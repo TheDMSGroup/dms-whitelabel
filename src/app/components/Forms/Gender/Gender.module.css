@@ -1,0 +1,18 @@
+.fieldset {
+  max-width: 700px;
+  margin: auto;
+  width: 100%;
+  align-content: center;
+  justify-content: center;
+}
+
+.fieldset div {
+  flex: 1;
+  width: 100%;
+}
+
+.formLegend {
+  text-align: center;
+  font-size: large;
+  margin: 2.5rem auto;
+}

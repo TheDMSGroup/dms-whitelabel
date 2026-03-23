@@ -1,0 +1,16 @@
+.label {
+  background: var(--radioButtonColor);
+  border: 2px solid var(--radioButtonColor);
+  padding: 1.5rem 1rem;
+  color: var(--mainColor);
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  min-width: 250px;
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+.label:hover {
+  border-color: var(--mainColor);
+}
