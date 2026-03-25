@@ -8,6 +8,7 @@ const protectComOverrides = {
     description: 'Protect.com site configuration',
     url: 'https://protect.com',
     logo: 'protect_logo.png',
+    favicon: 'protect.com/favicon.ico',
     nav: {
       text: 'Find competitive car insurance rates in minutes',
     },

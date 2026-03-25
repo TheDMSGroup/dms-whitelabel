@@ -35,8 +35,7 @@ export default async function RootLayout({
   const layoutKey = (siteConfig.theme.layout ?? "default") as LayoutKey;
   const SiteLayout = layouts[layoutKey] ?? layouts["default"];
 
-  console.log(headFontLinks)
-
+console.log("Site Config:", siteConfig);
   return (
     <html style={{
       '--mainColor': siteConfig.theme.primaryColor,
@@ -45,6 +44,8 @@ export default async function RootLayout({
       '--radioButtonColor': siteConfig.theme.radioButtonColor,
     } as React.CSSProperties}>
       <head>
+        {/* Favicon */}
+        {siteConfig.site.favicon && <link key={siteConfig.site.favicon} rel="icon" href={`favicons/${siteConfig.site.favicon}`} />}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         {headScriptUrls.map((src) => (

@@ -7,6 +7,7 @@ export type DefaultConfig = {
     email: string;
     c2cnumber?: string;
     logo: string;
+    favicon?: string;
     nav: {
       text: string;
     };
