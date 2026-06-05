@@ -35,8 +35,6 @@ export default async function RootLayout({
   const layoutKey = (siteConfig.theme.layout ?? "default") as LayoutKey;
   const SiteLayout = layouts[layoutKey] ?? layouts["default"];
 
-  console.log(headFontLinks)
-
   return (
     <html style={{
       '--mainColor': siteConfig.theme.primaryColor,

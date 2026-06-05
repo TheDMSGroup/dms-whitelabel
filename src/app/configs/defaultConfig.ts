@@ -1,3 +1,5 @@
+import * as formUtils from "@/app/utils/forms";
+
 export type DefaultConfig = {
   site: {
     name: string;
@@ -17,7 +19,14 @@ export type DefaultConfig = {
     };
     redirectUrl: string;
     footerContent: string[]; // Optional array for additional footer content
-    form?: string; // Optional form key, e.g. 'gender'
+    form: {
+      name: string; // e.g. 'vehicleYear'
+      args?: Record<string, string>;
+      action: (
+        formData: FormData,
+        params?: Record<string, string>,
+      ) => Promise<void> | void; // Function to handle form submission, can be async
+    };
   };
   theme: {
     primaryColor: string;
@@ -52,50 +61,55 @@ export type DefaultConfig = {
 
 const defaultConfig: DefaultConfig = {
   site: {
-    name: 'My Site',
-    title: 'Welcome to My Site',
-    description: 'Default site configuration',
-    url: 'https://example.com',
-    email: '',
-    logo: 'default-logo.png',
+    name: "My Site",
+    title: "Welcome to My Site",
+    description: "Default site configuration",
+    url: "https://example.com",
+    email: "",
+    logo: "default-logo.png",
     nav: {
-      text: '',
+      text: "",
     },
     complianceLinks: {
-      privacyPolicy: '',
-      terms: '',
-      californiaPrivacy: '',
+      privacyPolicy: "",
+      terms: "",
+      californiaPrivacy: "",
     },
-    redirectUrl: 'https://insure.protect.com',
+    redirectUrl: "https://insure.protect.com",
     footerContent: [],
+    form: {
+      name: "vehicleYear",
+      args: {},
+      action: formUtils.defaultFormAction,
+    },
   },
   theme: {
-    primaryColor: '#007bff',
-    secondaryColor: '#6c757d',
-    fontFamily: 'Nunito Sans, sans-serif',
-    radioButtonColor: '#007bff',
-    fonts: []
+    primaryColor: "#007bff",
+    secondaryColor: "#6c757d",
+    fontFamily: "Nunito Sans, sans-serif",
+    radioButtonColor: "#007bff",
+    fonts: [],
   },
   features: {
     ringba: {
       enabled: false,
-      id: '',
-      scriptUrl: '',
+      id: "",
+      scriptUrl: "",
     },
     GA: {
-      id: '',
+      id: "",
       enabled: false,
-      scriptUrl: '',
+      scriptUrl: "",
     },
-    GTM:{
-      id: '',
+    GTM: {
+      id: "",
       enabled: false,
-      scriptUrl: '',
+      scriptUrl: "",
     },
     maxmind: {
       enabled: false,
-      scriptUrl: '',
-    }
+      scriptUrl: "",
+    },
   },
 };
 

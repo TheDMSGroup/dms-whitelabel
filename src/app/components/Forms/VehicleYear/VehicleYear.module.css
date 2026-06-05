@@ -1,0 +1,66 @@
+.formLegend {
+	text-align: center;
+	font-size: 1.375rem;
+	line-height: 1.25;
+	margin: 2rem auto;
+	color: #303030;
+}
+
+.fieldset {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 0.75rem;
+	width: 100%;
+}
+
+.fieldset > div {
+	min-width: 0;
+}
+
+.fieldset input[type="radio"] {
+	position: absolute;
+	opacity: 0;
+}
+
+.fieldset label {
+	background: var(--radioButtonColor);
+	border: 2px solid var(--radioButtonColor);
+	color: var(--mainColor);
+	border-radius: 0.375rem;
+	min-height: 78px;
+	width: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 1.5rem;
+	font-weight: 500;
+	line-height: 1;
+	cursor: pointer;
+	transition: border-color 120ms ease, background-color 120ms ease, color 120ms ease;
+}
+
+.fieldset label:hover {
+	border-color: var(--mainColor);
+}
+
+.fieldset input[type="radio"]:checked + label {
+	background: var(--mainColor);
+	border-color: var(--mainColor);
+	color: #ffffff;
+}
+
+@media (max-width: 767px) {
+	.formLegend {
+		font-size: 1.125rem;
+		margin: 1.5rem auto;
+	}
+
+	.fieldset {
+		grid-template-columns: 1fr;
+	}
+
+	.fieldset label {
+		min-height: 64px;
+		font-size: 1.25rem;
+	}
+}
