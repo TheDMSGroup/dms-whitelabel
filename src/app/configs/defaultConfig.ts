@@ -1,3 +1,6 @@
+import { generateDefaultFlowSteps } from "@/lib/flow/config";
+import type { FlowConfig } from "@/lib/flow/types";
+
 export type DefaultConfig = {
   site: {
     name: string;
@@ -23,9 +26,10 @@ export type DefaultConfig = {
     primaryColor: string;
     secondaryColor: string;
     fontFamily: string;
-    radioButtonColor?: string; // Optional color for radio buttons
-    fonts?: string[]; // Optional array for additional fonts
-    layout?: string; // Optional layout key, e.g. 'car-insurance'
+    googleFont?: string; // Google Font name, e.g. "Nunito Sans" — used by next/font/google
+    radioButtonColor?: string;
+    fonts?: string[]; // Legacy CDN font URLs (prefer googleFont)
+    layout?: string;
   };
   features: {
     GA?: {
@@ -48,54 +52,61 @@ export type DefaultConfig = {
       scriptUrl?: string;
     };
   };
+  /** Optional funnel flow config for this site. */
+  flow?: FlowConfig;
 };
 
 const defaultConfig: DefaultConfig = {
   site: {
-    name: 'My Site',
-    title: 'Welcome to My Site',
-    description: 'Default site configuration',
-    url: 'https://example.com',
-    email: '',
-    logo: 'default-logo.png',
+    name: "My Site",
+    title: "Welcome to My Site",
+    description: "Default site configuration",
+    url: "https://example.com",
+    email: "",
+    logo: "default-logo.png",
     nav: {
-      text: '',
+      text: "",
     },
     complianceLinks: {
-      privacyPolicy: '',
-      terms: '',
-      californiaPrivacy: '',
+      privacyPolicy: "",
+      terms: "",
+      californiaPrivacy: "",
     },
-    redirectUrl: 'https://insure.protect.com',
+    redirectUrl: "https://insure.protect.com",
     footerContent: [],
   },
   theme: {
-    primaryColor: '#007bff',
-    secondaryColor: '#6c757d',
-    fontFamily: 'Nunito Sans, sans-serif',
-    radioButtonColor: '#007bff',
-    fonts: []
+    primaryColor: "#007bff",
+    secondaryColor: "#6c757d",
+    fontFamily: "Nunito Sans, sans-serif",
+    radioButtonColor: "#007bff",
+    fonts: [],
   },
   features: {
     ringba: {
       enabled: false,
-      id: '',
-      scriptUrl: '',
+      id: "",
+      scriptUrl: "",
     },
     GA: {
-      id: '',
+      id: "",
       enabled: false,
-      scriptUrl: '',
+      scriptUrl: "",
     },
-    GTM:{
-      id: '',
+    GTM: {
+      id: "",
       enabled: false,
-      scriptUrl: '',
+      scriptUrl: "",
     },
     maxmind: {
       enabled: false,
-      scriptUrl: '',
-    }
+      scriptUrl: "",
+    },
+  },
+  flow: {
+    brand: "default",
+    startStep: "zip",
+    steps: generateDefaultFlowSteps(),
   },
 };
 
